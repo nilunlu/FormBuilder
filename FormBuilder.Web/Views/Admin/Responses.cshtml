@@ -1,0 +1,23 @@
+@model IReadOnlyList<ResponseRecord>
+@{ ViewData["Title"] = "Responses"; var form = (FormRecord)ViewBag.Form; }
+<div class="page-head"><div><div class="eyebrow">✳ DATA ARCHIVE</div><h1>Responses<span class="decor-dot">.</span></h1><p>@form.Title — @Model.Count submissions</p></div><div class="head-actions"><a class="button" href="/studio/forms">← All forms</a><a class="button primary" href="/studio/forms/@form.Id/export">Export CSV ↓</a></div></div>
+<div class="chrome-box panel">
+@if (Model.Count == 0) { <div class="empty-state">No submissions yet. Publish and share the form to collect responses.</div> }
+else
+{
+ <div class="response-grid">
+ @foreach (var response in Model)
+ {
+  <article class="response-card"><div class="card-kicker"><span>RESPONSE #@response.Id</span><span>@response.SubmittedAt.ToString("yyyy-MM-dd HH:mm") UTC</span></div>
+    <div class="muted small">@(response.UserEmail ?? "Guest submission")</div><pre class="answer-json">@FormatJson(response.AnswersJson)</pre></article>
+ }
+ </div>
+}
+</div>
+@functions {
+  string FormatJson(string input)
+  {
+    try { using var doc = System.Text.Json.JsonDocument.Parse(input); return System.Text.Json.JsonSerializer.Serialize(doc.RootElement, new System.Text.Json.JsonSerializerOptions { WriteIndented = true }); }
+    catch { return input; }
+  }
+}

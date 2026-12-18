@@ -1,0 +1,23 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Rider settings
+.idea/
+*.sln.iml
+
+# Local database and its temporary files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Local secrets
+.env
+.env.*
+**/appsettings.Development.json
+**/appsettings.*.local.json
+**/secrets.json
+
+# Operating system
+.DS_Store

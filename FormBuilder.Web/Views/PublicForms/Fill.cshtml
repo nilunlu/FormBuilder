@@ -1,0 +1,21 @@
+@model FormRecord
+@{ ViewData["Title"] = Model.Title; Layout = ViewData["EmbedMode"] is true ? "_EmbedLayout" : "_Layout"; }
+<div class="public-form-wrap">
+  <div class="page-head public-head"><div><div class="eyebrow">✳ FORM RESPONSE / @Model.Slug</div><h1>@Model.Title<span class="decor-dot">.</span></h1><p>@Model.Description</p></div>
+    @if (ViewData["EmbedMode"] is not true) { <a href="/" class="small-button">← Explore</a> }
+  </div>
+  <section class="chrome-box panel public-form-panel" id="public-form" data-embed="@(ViewData["EmbedMode"] is true ? "true" : "false")" data-record='@System.Text.Json.JsonSerializer.Serialize(Model)'>
+    <div class="form-progress" aria-label="Required fields completion"><div class="progress-caption"><span class="progress-eyebrow">YOUR PROGRESS</span><span id="public-progress-label" aria-live="polite">Loading form…</span></div><div class="progress-track" role="progressbar" aria-label="Required fields filled in" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="public-progress-track"><div class="progress-fill" id="public-progress-fill"></div></div><p class="progress-note" id="public-progress-note">Required fields are marked with an asterisk (*).</p></div>
+    @if (!Model.AllowMultipleResponses && User.Identity?.IsAuthenticated != true)
+    {
+      <div class="notice"><strong>Sign-in required:</strong> this form accepts one submission per account.
+        @if (ViewData["EmbedMode"] is true) { <a href="/f/@Model.Slug" target="_blank" rel="noopener noreferrer">Open in a new tab to sign in ↗</a> }
+        else { <a href="/account/login?returnUrl=@Uri.EscapeDataString(Context.Request.Path.ToString())">Sign in ↗</a> }
+      </div>
+    }
+    <form id="submission-form" novalidate><div id="submission-fields"></div><div class="form-end"><button type="submit" id="submit-form" class="button primary">Send response ↗</button><span class="muted small">Fields are validated before saving.</span></div></form>
+    <p id="submission-message" class="notice hidden" role="status" aria-live="polite"></p>
+  </section>
+  <div class="footnote">✳ FormBuilder checks submissions on the server too. A browser-only check is never enough.</div>
+</div>
+@section Scripts { <script src="~/js/form-engine.js" asp-append-version="true"></script><script src="~/js/public-form.js" asp-append-version="true"></script> }

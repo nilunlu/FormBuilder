@@ -1,0 +1,39 @@
+@model IReadOnlyList<FormRecord>
+@{ ViewData["Title"] = "My Forms";
+   var published = Model.Count(x => x.IsPublished);
+   var drafts = Model.Count - published;
+}
+<div class="page-head">
+  <div><div class="eyebrow">✳ STUDIO / YOUR FORM LIBRARY</div><h1>My forms<span class="decor-dot">.</span></h1><p>Find, organize and share the forms you've created.</p></div>
+  <a class="button primary" href="/studio/editor">+ New form</a>
+</div>
+<section class="panel chrome-box">
+  <form class="searchbar" method="get" action="/studio/forms" role="search">
+    <label class="sr-only" for="form-search">Search forms by title</label><input id="form-search" name="q" type="search" value="@Context.Request.Query["q"]" placeholder="Search by form title..." />
+    <button class="button" type="submit">Search ↗</button>
+    @if (!string.IsNullOrWhiteSpace(Context.Request.Query["q"].ToString())) { <a class="small-button" href="/studio/forms">Clear</a> }
+  </form>
+  <div class="library-toolbar">
+    <div class="library-filters" role="group" aria-label="Filter by publishing status">
+      <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All <span>@Model.Count</span></button>
+      <button class="filter-button" type="button" data-filter="published" aria-pressed="false">Published <span>@published</span></button>
+      <button class="filter-button" type="button" data-filter="draft" aria-pressed="false">Drafts <span>@drafts</span></button>
+    </div>
+    <span class="library-result" id="visible-forms-count" aria-live="polite">@Model.Count forms shown</span>
+  </div>
+  <div class="table-wrap"><table class="library-table"><thead><tr><th>FORM</th><th>STATUS</th><th>RESPONSES</th><th>UPDATED</th><th>ACTIONS</th></tr></thead><tbody>
+    @foreach (var form in Model)
+    {
+      <tr data-form-row="@form.Id" data-publish-state="@(form.IsPublished ? "published" : "draft")">
+        <td><strong>@form.Title</strong><small class="table-sub">/@form.Slug</small></td>
+        <td><span class="status @(form.IsPublished ? "online" : "draft")">@(form.IsPublished ? "● PUBLISHED" : "○ DRAFT")</span></td><td>@form.ResponseCount</td>
+        <td>@form.UpdatedAt.ToString("yyyy-MM-dd")</td>
+        <td><div class="action-links"><a href="/studio/editor/@form.Id">Edit</a><a href="/studio/forms/@form.Id/responses">Responses</a><a href="/studio/forms/@form.Id/share">Share</a>
+            @if (form.IsPublished) { <a href="/f/@form.Slug" target="_blank" rel="noopener">Open ↗</a> }
+            <button class="link-danger" type="button" data-delete-form="@form.Id" aria-label="Delete @form.Title">Delete</button></div></td>
+      </tr>
+    }
+  </tbody></table></div>
+  <div class="empty-state @(Model.Count == 0 ? "" : "hidden")" id="library-empty">No forms found. Try a different search or create a new form.</div>
+  <div class="empty-state hidden" id="filter-empty">There are no forms in this category.</div>
+</section>

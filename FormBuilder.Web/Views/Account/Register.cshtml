@@ -1,0 +1,11 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Register"; }
+<div class="auth-wrap chrome-box panel"><div class="eyebrow">✳ NEW USER TERMINAL</div><h1>Create account<span class="decor-dot">.</span></h1><p>Create your own forms, share them with others, and collect responses. You can also submit public forms.</p>
+<form method="post" action="/account/register" class="stack-form">@Html.AntiForgeryToken()<div asp-validation-summary="All" class="validation"></div>
+<div class="field"><label asp-for="FullName">NAME</label><input asp-for="FullName" autocomplete="name" /></div>
+<div class="field"><label asp-for="Email">EMAIL</label><input asp-for="Email" autocomplete="email" /></div>
+<div class="field"><label asp-for="Password">PASSWORD</label><input asp-for="Password" autocomplete="new-password" /></div>
+<div class="field"><label asp-for="ConfirmPassword">CONFIRM PASSWORD</label><input asp-for="ConfirmPassword" autocomplete="new-password" /></div>
+<button class="button primary" type="submit">Register ↗</button></form>
+<p class="muted small">First account created in Development becomes Admin for easy local setup. In production, create an admin using environment variables.</p>
+<p>Already have an account? <a href="/account/login">Sign in</a></p></div>

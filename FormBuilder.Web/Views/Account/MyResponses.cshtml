@@ -1,0 +1,7 @@
+@model IReadOnlyList<ResponseRecord>
+@{ ViewData["Title"] = "My submissions"; }
+<div class="page-head"><div><div class="eyebrow">✳ USER ARCHIVE</div><h1>My responses<span class="decor-dot">.</span></h1><p>Your submitted forms are listed here.</p></div></div>
+<div class="chrome-box panel"><div class="table-wrap"><table><thead><tr><th>FORM</th><th>SUBMITTED</th><th>ANSWERS</th></tr></thead><tbody>
+@foreach (var row in Model)
+{ <tr><td>@row.FormTitle</td><td>@row.SubmittedAt.ToString("yyyy-MM-dd HH:mm") UTC</td><td><pre class="answer-json">@row.AnswersJson</pre></td></tr> }
+</tbody></table></div>@if (Model.Count == 0) { <div class="empty-state">You haven't submitted any forms yet.</div> }</div>

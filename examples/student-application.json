@@ -1,0 +1,54 @@
+{
+  "fields": [
+    {
+      "id": "fullName",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "minLength": 2,
+      "textRule": "letters"
+    },
+    {
+      "id": "email",
+      "label": "Email address",
+      "type": "email",
+      "required": true
+    },
+    {
+      "id": "applicantType",
+      "label": "Applicant type",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "Student",
+        "Employee"
+      ]
+    },
+    {
+      "id": "school",
+      "label": "University",
+      "type": "text",
+      "required": true,
+      "visibleWhen": {
+        "field": "applicantType",
+        "equals": "Student"
+      }
+    },
+    {
+      "id": "company",
+      "label": "Company",
+      "type": "text",
+      "required": true,
+      "visibleWhen": {
+        "field": "applicantType",
+        "equals": "Employee"
+      }
+    },
+    {
+      "id": "consent",
+      "label": "I agree to be contacted",
+      "type": "checkbox",
+      "required": true
+    }
+  ]
+}

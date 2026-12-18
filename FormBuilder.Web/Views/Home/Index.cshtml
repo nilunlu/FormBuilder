@@ -1,0 +1,32 @@
+@model IReadOnlyList<FormRecord>
+@{ ViewData["Title"] = "Explore Forms"; }
+<section class="hero chrome-box">
+    <div class="eyebrow">✳ WELCOME TO THE FORMVERSE / ONLINE</div>
+    <h1>Forms for <em>every</em> universe.</h1>
+    <p>A tiny corner of the internet where forms are built from JSON, checked with rules, and saved securely.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="@((User.IsInRole("Admin") || User.IsInRole("Creator")) ? "/studio/editor" : "/account/register")">Create a form <span>↗</span></a>
+      <a class="button ghost" href="#explore">Browse published forms ↓</a>
+    </div>
+    <div class="hero-stamp">FORMBUILDER<br/>2000·FUTURE<br/>SYSTEM ONLINE</div>
+</section>
+<section id="explore" class="content-section">
+    <div class="section-heading"><div><div class="eyebrow">01 / DIRECTORY</div><h2>Published forms</h2></div><span class="count-pill">@Model.Count available</span></div>
+    <form method="get" action="/" class="searchbar"><input name="q" type="search" placeholder="Search public forms..." value="@Context.Request.Query["q"]" /><button class="button" type="submit">Search ↗</button></form>
+    @if (Model.Count == 0)
+    {
+      <div class="empty-state chrome-box">No published forms yet. Sign in as a creator to build and publish one in Form Studio.</div>
+    }
+    else
+    {
+      <div class="card-grid">
+        @foreach (var form in Model)
+        {
+          <article class="form-card chrome-box"><div class="card-kicker">✳ PUBLIC FORM <span>#@form.Id.ToString("D3")</span></div>
+            <h3>@form.Title</h3><p>@form.Description</p>
+            <div class="card-footer"><span>@form.ResponseCount responses</span><a class="small-button accent" href="/f/@form.Slug">Open form →</a></div>
+          </article>
+        }
+      </div>
+    }
+</section>

@@ -1,0 +1,39 @@
+@model FormRecord
+@{
+  ViewData["Title"] = "Share Form";
+  var publicUrl = Url.Action("Fill", "PublicForms", new { slug = Model.Slug }, Context.Request.Scheme) ?? "";
+  var embedUrl = Url.Action("Embed", "PublicForms", new { slug = Model.Slug }, Context.Request.Scheme) ?? "";
+  var embedCode = $"<iframe src=\"{embedUrl}\" title=\"{System.Net.WebUtility.HtmlEncode(Model.Title)}\" width=\"100%\" height=\"650\" style=\"border:0;\" loading=\"lazy\"></iframe>";
+}
+<div class="page-head">
+  <div><div class="eyebrow">✳ FORM DISTRIBUTION</div><h1>Share &amp; Embed<span class="decor-dot">.</span></h1><p>@Model.Title</p></div>
+  <a class="button" href="/studio/forms">← My forms</a>
+</div>
+@if (!Model.IsPublished)
+{
+  <div class="notice error" role="status">This form is still a draft. Publish it in the editor before sending the link or embed code.</div>
+}
+@if (!Model.AllowMultipleResponses)
+{
+  <div class="notice">This is a single-response form. Visitors must sign in, and a cross-site embed cannot accept submissions reliably. Use its direct link instead.</div>
+}
+<div class="share-grid">
+  <section class="chrome-box panel">
+    <div class="eyebrow">01 / DIRECT LINK</div>
+    <h2>Shareable link</h2><p>Send this URL in a message, email, or social post.</p>
+    <div class="field"><label for="share-url">FORM URL</label><input id="share-url" readonly value="@publicUrl" /></div>
+    <div class="button-row"><button id="copy-link" class="button primary" type="button">Copy link ↗</button><a class="button" href="/f/@Model.Slug" target="_blank" rel="noopener noreferrer">Open form ↗</a></div>
+  </section>
+  <section class="chrome-box panel">
+    <div class="eyebrow">02 / EMBED</div>
+    <h2>Embed on a website</h2><p>Copy this HTML into another website. The embedded form submits data back to FormBuilder.</p>
+    <div class="field"><label for="embed-code">IFRAME HTML</label><textarea id="embed-code" class="code-editor" readonly rows="5">@embedCode</textarea></div>
+    <div class="button-row"><button id="copy-embed" class="button primary" type="button" disabled="@(!Model.AllowMultipleResponses)">Copy embed code ↗</button><a class="button" href="/embed/@Model.Slug" target="_blank" rel="noopener noreferrer">View embed ↗</a></div>
+  </section>
+</div>
+<div class="chrome-box panel">
+ <div class="eyebrow">LOCAL DEVELOPMENT NOTE</div>
+ <p>Links containing <code>localhost</code> work only on your computer. To share with other people, deploy the app to a public HTTPS address and copy the link again.</p>
+ <p class="muted small">Embeds are intended for public multi-response forms. Some browsers, site builders and hosting platforms restrict iframe content; test on the target site before use.</p>
+</div>
+@section Scripts { <script src="~/js/share.js" asp-append-version="true"></script> }

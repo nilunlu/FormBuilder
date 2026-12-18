@@ -1,0 +1,55 @@
+@model IReadOnlyList<FormRecord>
+@{
+    ViewData["Title"] = "Dashboard";
+    var published = Model.Count(x => x.IsPublished);
+    var responses = Model.Sum(x => x.ResponseCount);
+    var latestPublished = Model.FirstOrDefault(x => x.IsPublished);
+}
+<div class="page-head dashboard-head">
+  <div>
+    <div class="eyebrow">✳ CREATOR CONTROL CENTER / OVERVIEW</div>
+    <h1>Your workspace<span class="decor-dot">.</span></h1>
+    <p>Create a form, set validation rules, publish it, and collect responses in one place.</p>
+  </div>
+  <a class="button primary" href="/studio/editor">+ Create a form</a>
+</div>
+<div class="stats-grid" aria-label="Form statistics">
+  <div class="stat chrome-box"><span>ALL FORMS</span><strong>@Model.Count</strong><small>In your workspace</small><span class="stat-deco">01</span></div>
+  <div class="stat chrome-box"><span>PUBLISHED</span><strong>@published</strong><small>Ready to share</small><span class="stat-deco">02</span></div>
+  <div class="stat chrome-box"><span>RESPONSES</span><strong>@responses</strong><small>Submitted so far</small><span class="stat-deco">03</span></div>
+  <div class="stat chrome-box"><span>DRAFTS</span><strong>@(Model.Count - published)</strong><small>Still being edited</small><span class="stat-deco">04</span></div>
+</div>
+<section class="chrome-box panel guide-panel" aria-labelledby="guide-title">
+  <div class="section-heading">
+    <div><div class="eyebrow">YOUR FIRST FORM / FOUR STEPS</div><h2 id="guide-title">From idea to responses</h2></div>
+    <span class="guide-stamp">JSON-POWERED ↗</span>
+  </div>
+  <div class="journey-grid">
+    <div class="journey-step"><span class="journey-index">01 / CREATE</span><h3>Build your form</h3><p>Add fields and set their labels in the visual editor.</p><a href="/studio/editor">Open Studio ↗</a></div>
+    <div class="journey-step"><span class="journey-index">02 / VALIDATE</span><h3>Set the rules</h3><p>Mark required fields and choose character or range restrictions.</p><a href="/studio/editor">Configure fields ↗</a></div>
+    <div class="journey-step"><span class="journey-index">03 / PUBLISH</span><h3>Make it live</h3><p>Enable Publish and save when you're happy with the preview.</p><a href="/studio/forms">Manage forms ↗</a></div>
+    <div class="journey-step"><span class="journey-index">04 / SHARE</span><h3>Collect replies</h3><p>Copy a public link or embed code, then view the responses.</p>
+      @if (latestPublished is not null) { <a href="/studio/forms/@latestPublished.Id/share">Share a live form ↗</a> }
+      else { <a href="/studio/forms">View your forms ↗</a> }
+    </div>
+  </div>
+</section>
+<section class="chrome-box panel">
+  <div class="section-heading"><div><div class="eyebrow">YOUR LATEST WORK</div><h2>Recent forms</h2></div><a href="/studio/forms" class="small-button">View all forms ↗</a></div>
+  @if (Model.Count == 0)
+  {
+    <div class="empty-workspace"><span aria-hidden="true" class="empty-spark">✳</span><h3>Nothing here yet</h3><p>Start with a simple registration form. You can edit its JSON and test the rules before publishing.</p><a class="button primary" href="/studio/editor">Create your first form ↗</a></div>
+  }
+  else
+  {
+    <div class="table-wrap"><table><thead><tr><th>FORM</th><th>STATUS</th><th>RESPONSES</th><th>UPDATED</th><th>ACTIONS</th></tr></thead><tbody>
+    @foreach (var form in Model.Take(8))
+    {
+      <tr><td><strong>@form.Title</strong><small class="table-sub">/@form.Slug</small></td>
+      <td><span class="status @(form.IsPublished ? "online" : "draft")">@(form.IsPublished ? "● PUBLISHED" : "○ DRAFT")</span></td>
+      <td>@form.ResponseCount</td><td>@form.UpdatedAt.ToString("yyyy-MM-dd")</td>
+      <td><div class="action-links"><a href="/studio/editor/@form.Id">Edit</a><a href="/studio/forms/@form.Id/responses">Responses</a>@if (form.IsPublished) { <a href="/studio/forms/@form.Id/share">Share ↗</a> }</div></td></tr>
+    }
+    </tbody></table></div>
+  }
+</section>

@@ -1,0 +1,76 @@
+{
+  "fields": [
+    {
+      "id": "fullName",
+      "label": "Ad Soyad",
+      "type": "text",
+      "required": true,
+      "minLength": 2,
+      "textRule": "letters",
+      "placeholder": "Örn. Çağla Yılmaz"
+    },
+    {
+      "id": "studentId",
+      "label": "Öğrenci Numarası",
+      "type": "text",
+      "required": true,
+      "textRule": "digits",
+      "minLength": 5,
+      "maxLength": 12
+    },
+    {
+      "id": "username",
+      "label": "Kullanıcı Adı",
+      "type": "text",
+      "textRule": "alphanumeric",
+      "minLength": 3
+    },
+    {
+      "id": "email",
+      "label": "E-posta",
+      "type": "email",
+      "required": true
+    },
+    {
+      "id": "emailRepeat",
+      "label": "E-posta (Tekrar)",
+      "type": "email",
+      "required": true,
+      "equalsField": "email"
+    },
+    {
+      "id": "age",
+      "label": "Yaş",
+      "type": "number",
+      "required": true,
+      "min": 16,
+      "max": 100
+    },
+    {
+      "id": "applicantType",
+      "label": "Başvuru türü",
+      "type": "radio",
+      "required": true,
+      "options": [
+        "Student",
+        "Other"
+      ]
+    },
+    {
+      "id": "school",
+      "label": "Okul",
+      "type": "text",
+      "required": true,
+      "visibleWhen": {
+        "field": "applicantType",
+        "equals": "Student"
+      }
+    },
+    {
+      "id": "consent",
+      "label": "Bilgileri onaylıyorum",
+      "type": "checkbox",
+      "required": true
+    }
+  ]
+}

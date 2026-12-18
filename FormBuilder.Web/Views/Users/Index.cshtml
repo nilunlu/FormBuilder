@@ -1,0 +1,10 @@
+@model IReadOnlyList<UsersController.UserRow>
+@{ ViewData["Title"] = "Users"; }
+<div class="page-head"><div><div class="eyebrow">✳ ACCOUNT DATABASE</div><h1>User management<span class="decor-dot">.</span></h1><p>Assign administrator, creator, or respondent permissions.</p></div></div>
+<div class="chrome-box panel"><div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>ROLE</th><th>CHANGE ROLE</th></tr></thead><tbody>
+@foreach (var user in Model)
+{
+<tr><td>@user.Name</td><td>@user.Email</td><td><span class="status @(user.Role == "Admin" ? "online" : "draft")">@user.Role</span></td>
+<td><select data-role-user="@user.Id"><option value="User" selected="@(user.Role == "User")">User</option><option value="Creator" selected="@(user.Role == "Creator")">Creator</option><option value="Admin" selected="@(user.Role == "Admin")">Admin</option></select><button type="button" class="small-button" data-save-user="@user.Id">Update</button></td></tr>
+}
+</tbody></table></div><p class="muted small">Guest is an unauthenticated visitor, not a stored role. For single-response forms, guests must sign in to enforce the limit.</p></div>

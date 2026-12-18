@@ -1,0 +1,36 @@
+@model FormRecord?
+@{ ViewData["Title"] = Model is null ? "New Form" : "Edit Form"; }
+<div id="editor-app" data-initial='@System.Text.Json.JsonSerializer.Serialize(Model)'>
+  <div class="page-head studio-header">
+    <div><div class="eyebrow">✳ FORM STUDIO / VISUAL + JSON</div><h1>@(Model is null ? "Create a form" : "Edit form")<span class="decor-dot">.</span></h1><p>Design your fields, test the validation, and share the published form.</p></div>
+    <div class="head-actions"><span class="status draft" id="save-status" role="status" aria-live="polite">@(Model is null ? "NEW / NOT SAVED" : "SAVED")</span><a id="share-form" class="button @(Model is null ? "hidden" : "")" href="@(Model is null ? "#" : $"/studio/forms/{Model.Id}/share")">Share / Embed ↗</a><button type="button" id="save-form" class="button primary">Save changes ↗</button></div>
+  </div>
+  <div class="studio-steps" aria-label="Form creation process"><span><b>01</b> Build fields</span><span><b>02</b> Add rules</span><span><b>03</b> Test preview</span><span><b>04</b> Publish &amp; share</span></div>
+  <section class="editor-meta chrome-box" aria-label="Form settings">
+    <div class="field"><label for="form-title">FORM TITLE *</label><input id="form-title" maxlength="160" placeholder="e.g. Student club registration" /></div>
+    <div class="field"><label for="form-description">DESCRIPTION</label><input id="form-description" maxlength="1500" placeholder="Tell your respondents what this form is for" /></div>
+    <div class="editor-checks"><label class="toggle-row"><input type="checkbox" id="form-published" /> Publish form <span class="setting-hint">People can open the public URL after saving.</span></label><label class="toggle-row"><input type="checkbox" id="form-multiple" checked /> Allow multiple submissions <span class="setting-hint">Turn off to require sign-in and limit responses.</span></label></div>
+  </section>
+  <div class="studio-tabs" role="tablist" aria-label="Form editor views">
+    <button type="button" class="studio-tab active" role="tab" aria-selected="true" aria-controls="visual-panel" data-tab="visual">✳ Visual editor</button>
+    <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="json-panel" data-tab="json">{ } JSON source</button>
+    <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="preview-panel" data-tab="preview">▣ Live preview</button>
+  </div>
+  <div id="visual-panel" class="studio-grid" role="tabpanel" aria-label="Visual editor">
+    <section class="chrome-box panel"><div class="section-heading compact"><div><div class="eyebrow">01 / STRUCTURE</div><h2>Form fields</h2></div><span class="count-pill" id="field-count">0 fields</span></div><p class="panel-intro">Select a field to edit its properties. The field order is also the order respondents will see.</p><div id="field-list" class="field-list"></div><div class="add-actions"><button type="button" id="add-field" class="button primary">+ Add field</button><label class="sr-only" for="add-type">Type of field to add</label><select id="add-type"><option value="text">Text</option><option value="email">Email</option><option value="number">Number</option><option value="date">Date</option><option value="textarea">Textarea</option><option value="select">Select</option><option value="radio">Radio</option><option value="checkbox">Checkbox</option></select></div></section>
+    <section class="chrome-box panel properties-panel"><div class="section-heading compact"><div><div class="eyebrow">02 / FIELD SETTINGS</div><h2>Properties &amp; rules</h2></div></div><p class="panel-intro">Each property is saved in the form's JSON definition and validated on the server.</p><div id="field-properties"><p class="muted">Select a field to edit its properties.</p></div></section>
+  </div>
+  <section id="json-panel" class="chrome-box panel hidden" role="tabpanel" aria-label="JSON source">
+    <div class="eyebrow">02 / ADVANCED MODE</div><h2>JSON source</h2><p class="panel-intro">Use this editor for advanced configuration. Click <strong>Apply JSON</strong> to transfer your changes to the visual editor.</p><label class="sr-only" for="json-source">Form JSON definition</label><textarea id="json-source" class="code-editor" spellcheck="false"></textarea><div class="button-row"><button type="button" id="apply-json" class="button primary">Apply JSON ↗</button><button type="button" id="format-json" class="button">Format JSON</button></div>
+  </section>
+  <section id="preview-panel" class="chrome-box panel hidden" role="tabpanel" aria-label="Live preview">
+    <div class="eyebrow">03 / VALIDATION CHECK</div><h2>Try your form</h2><p class="panel-intro">Fill out the fields and select <strong>Test validation</strong>. This is a preview; nothing will be submitted or stored.</p>
+    <div class="preview-sheet"><div id="editor-preview"></div></div>
+  </section>
+  <p id="editor-message" class="notice hidden" role="status" aria-live="polite"></p>
+  @if (Model?.IsPublished == true) { <div class="panel chrome-box"><strong>Published form:</strong> <a target="_blank" rel="noopener" href="/f/@Model.Slug">/f/@Model.Slug ↗</a></div> }
+</div>
+@section Scripts {
+  <script src="~/js/form-engine.js" asp-append-version="true"></script>
+  <script src="~/js/editor.js" asp-append-version="true"></script>
+}

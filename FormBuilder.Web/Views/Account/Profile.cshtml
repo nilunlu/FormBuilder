@@ -1,0 +1,8 @@
+@model ProfileViewModel
+@{ ViewData["Title"] = "Profile"; }
+<div class="auth-wrap chrome-box panel"><div class="eyebrow">✳ USER SETTINGS</div><h1>My profile<span class="decor-dot">.</span></h1>
+@if (ViewBag.Saved == true) { <div class="notice success">Profile updated successfully.</div> }
+<form method="post" action="/account/profile" class="stack-form">@Html.AntiForgeryToken()<div asp-validation-summary="All" class="validation"></div>
+<div class="field"><label asp-for="FullName">DISPLAY NAME</label><input asp-for="FullName" /></div>
+<div class="field"><label asp-for="Email">EMAIL (READ ONLY)</label><input asp-for="Email" readonly /></div>
+<button type="submit" class="button primary">Save changes ↗</button></form></div>
